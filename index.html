@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusTick - Every Minute Counts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1 class="logo">FocusTick<span>.</span></h1>
+    <p>Every Minute Counts!</p>
+  </div>
+  <div class="live-clock">
+    <span id="liveTime">00:00:00</span>
+    <small id="liveDate"></small>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="timerPage">Timer</button>
+  <button class="tab" data-tab="dashboardPage">Dashboard</button>
+  <button class="tab" data-tab="historyPage">History</button>
+</nav>
+
+<main class="container">
+  <section id="timerPage" class="page active">
+    <div class="panel">
+      <h2>Start Your Focus Session</h2>
+      <label for="mode">Choose Mode</label>
+      <select id="mode">
+        <option value="Study">Study Mode</option>
+        <option value="Question Practice">Question Practice</option>
+      </select>
+
+      <h3 class="section-heading">Choose Subject</h3>
+      <div class="subject-tabs">
+        <button class="subject-btn active" data-subject="Maths">Maths</button>
+        <button class="subject-btn" data-subject="Reasoning">Reasoning</button>
+        <button class="subject-btn" data-subject="English">English</button>
+        <button class="subject-btn" data-subject="DI">DI</button>
+        <button class="subject-btn" data-subject="GK/GS">GK/GS</button>
+      </div>
+
+      <div id="gkSection" hidden>
+        <label for="gkCategory">Choose GK/GS Category</label>
+        <select id="gkCategory">
+          <option>History</option><option>Geography</option><option>Polity</option>
+          <option>Economics</option><option>Static GK</option><option>Current Affairs</option>
+          <option>Physics</option><option>Chemistry</option><option>Biology</option>
+          <option>Computer Science</option>
+        </select>
+      </div>
+
+      <h3 class="section-heading">Select Duration</h3>
+      <div class="presets">
+        <button class="preset" data-time="3">3 min</button>
+        <button class="preset" data-time="5">5 min</button>
+        <button class="preset" data-time="10">10 min</button>
+        <button class="preset" data-time="15">15 min</button>
+        <button class="preset active" data-time="30">30 min</button>
+        <button class="preset" data-time="45">45 min</button>
+        <button class="preset" data-time="60">60 min</button>
+      </div>
+
+      <label for="customTime">Custom Duration (Minutes)</label>
+      <input type="number" id="customTime" min="1" max="1440" placeholder="Enter your minutes">
+
+      <label for="interval">Sound Alert Interval</label>
+      <select id="interval">
+        <option value="1">Every 1 minute</option>
+        <option value="2">Every 2 minutes</option>
+        <option value="5">Every 5 minutes</option>
+        <option value="10">Every 10 minutes</option>
+      </select>
+
+      <label class="sound-option">
+        <input type="checkbox" id="soundEnabled" checked> Enable sound notifications
+      </label>
+
+      <div class="timer-box">
+        <p id="timerStatus">READY TO FOCUS</p>
+        <h1 id="timer">30:00</h1>
+        <p id="progressText">Select your duration</p>
+        <div class="progress-track"><div id="progressBar"></div></div>
+      </div>
+      <div class="timer-buttons">
+        <button id="startBtn" class="start">Start</button>
+        <button id="pauseBtn" class="pause">Pause</button>
+        <button id="resetBtn" class="reset">Reset</button>
+      </div>
+      <p id="message">Your study journey starts here!</p>
+    </div>
+  </section>
+
+  <section id="dashboardPage" class="page">
+    <div class="panel">
+      <h2>Study Analytics Dashboard</h2>
+
+      <div class="target-panel">
+        <h3>Daily Targets</h3>
+        <p class="muted">Set a daily study-time goal and a question-practice goal.</p>
+        <div class="target-inputs">
+          <div><label for="targetMinutes">Study target (minutes)</label><input type="number" id="targetMinutes" min="1" max="1440" value="180"></div>
+          <div><label for="targetQuestions">Question target</label><input type="number" id="targetQuestions" min="1" max="5000" value="100"></div>
+        </div>
+        <button id="saveTargets" class="primary-btn">Save Daily Targets</button>
+        <div class="target-progress">
+          <div class="target-line"><span>Study time</span><strong id="studyTargetText">0 / 180 min</strong></div>
+          <div class="subject-track"><div id="studyTargetBar" class="subject-fill"></div></div>
+          <div class="target-line"><span>Questions attempted</span><strong id="questionTargetText">0 / 100</strong></div>
+          <div class="subject-track"><div id="questionTargetBar" class="subject-fill"></div></div>
+          <p id="targetMessage" class="muted"></p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card"><h3 id="todayTime">0 min</h3><p>Today</p></div>
+        <div class="stat-card"><h3 id="weekTime">0 min</h3><p>This Week</p></div>
+        <div class="stat-card"><h3 id="sessions">0</h3><p>Completed Sessions</p></div>
+        <div class="stat-card"><h3 id="todayQuestions">0</h3><p>Questions Today</p></div>
+        <div class="stat-card"><h3 id="overallAccuracy">—</h3><p>Overall Accuracy</p></div>
+      </div>
+
+      <h3 class="section-heading">Last 7 Days — Study Time</h3>
+      <div id="weeklyChart" class="weekly-chart"></div>
+      <h3 class="section-heading">Subject-wise Analysis (Last 7 Days)</h3>
+      <div id="subjectStats"></div>
+      <h3 class="section-heading">GK/GS Category Analysis (Last 7 Days)</h3>
+      <div id="gkStats"></div>
+    </div>
+
+    <div class="panel report-panel">
+      <h2>Monthly Performance Report</h2>
+      <label for="reportMonth">Choose month</label>
+      <input type="month" id="reportMonth">
+      <div class="stats monthly-stats">
+        <div class="stat-card"><h3 id="monthStudy">0 min</h3><p>Study Time</p></div>
+        <div class="stat-card"><h3 id="monthQuestions">0</h3><p>Questions Attempted</p></div>
+        <div class="stat-card"><h3 id="monthAccuracy">—</h3><p>Accuracy</p></div>
+        <div class="stat-card"><h3 id="monthSessions">0</h3><p>Sessions</p></div>
+      </div>
+      <h3 class="section-heading">Monthly Subject Performance</h3>
+      <div id="monthlySubjects"></div>
+      <h3 class="section-heading">Daily Study Time This Month</h3>
+      <div id="monthlyDays" class="monthly-days"></div>
+      <p id="monthlySummary" class="muted"></p>
+    </div>
+  </section>
+
+  <section id="historyPage" class="page">
+    <div class="panel">
+      <div class="history-heading">
+        <h2>Study History</h2>
+        <button id="clearHistory" class="clear-btn">Clear History</button>
+      </div>
+      <div id="history"></div>
+    </div>
+  </section>
+</main>
+
+<div id="completionModal" class="modal" hidden>
+  <div class="modal-content">
+    <div class="trophy">🏆</div>
+    <h1>Congratulations!</h1>
+    <h2>You Did It!</h2>
+    <p>Your focus session has been completed successfully.</p>
+    <p id="completedDetails"></p>
+    <div class="result-entry">
+      <h3>Record Your Practice Results</h3>
+      <p class="muted">Enter your question count for this session. For a study-only session, you can leave both fields at zero.</p>
+      <label for="attemptedInput">Questions attempted</label>
+      <input type="number" id="attemptedInput" min="0" max="10000" value="0">
+      <label for="correctInput">Correct answers</label>
+      <input type="number" id="correctInput" min="0" max="10000" value="0">
+      <p id="resultError" class="error-text" role="alert"></p>
+      <button id="saveSessionBtn" class="save-session-btn">Save Session Results</button>
+    </div>
+  </div>
+</div>
+
+<footer><p>FocusTick © 2026 | Every Minute Counts.</p></footer>
+<script src="script.js"></script>
+</body>
+</html>
